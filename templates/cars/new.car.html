@@ -1,0 +1,22 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+  {{title}}
+{% endblock %}
+
+{% block content %}
+  <div class="container">
+    <h1>{{title}}</h1>
+    <hr>
+  </div>
+{% endblock %}
+
+@app.route('/')
+def index():
+  return render_template ('index.html', title='Home Page')
+
+@app.route('/')
+def all_cars():
+  return render_template ('cars/cars.html', 
+                          title='Show All Cars Page'
+                          cars=cars)
